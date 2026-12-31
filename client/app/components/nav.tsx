@@ -1,29 +1,17 @@
-
-import { cookies, headers } from "next/headers";
-
-export default async function Nav() {
-  const cookieStore = await cookies();
-  const requestHeaders = await headers();
-  const isAuthenticated = Boolean(
-    cookieStore.get("token")?.value ||
-      cookieStore.get("jwt")?.value ||
-      requestHeaders.get("authorization")?.startsWith("Bearer "),
-  );
+export default function Nav() {
+  const link = "rounded-full px-4 py-2 font-medium hover:bg-[#FCE4E8]";
 
   return (
-    <div className="fixed w-full border border-red-500 px-4 py-8 bg-white/80 text-black">
-        <nav className="flex justify-between">
-            <div>
-                <p>Kronchie.core</p>
-            </div>
-            <div>
-                {isAuthenticated ? (
-                  <img src="/profile.png" alt="Profile" className="h-8 w-8 rounded-full" />
-                ) : (
-                  <a href="/login" className="border bg-[#647C59] border-black text-white transition-all duration-200 hover:rounded-full active:rounded-full hover:bg-[#506747] active:bg-[#506747] rounded-xl px-5 py-3">Login</a>
-                )}
-            </div>
-        </nav>
-    </div>
+    <nav className="sticky top-0 py-4 z-20 border-b border-slate-200 bg-white/60 backdrop-blur-xs pt-[env(safe-area-inset-top)] text-slate-900">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+        <a href="#top" className="font-serif text-xl font-bold text-[#56703C] sm:text-2xl">
+          Kronchie.core
+        </a>
+        <div className="flex gap-1 text-sm sm:text-base">
+          <a href="#top" className={link}>Home</a>
+          <a href="#products" className={link}>Shop</a>
+        </div>
+      </div>
+    </nav>
   );
 }
