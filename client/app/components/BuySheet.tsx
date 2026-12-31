@@ -24,9 +24,10 @@ export default function BuySheet({ product, onClose }: { product: Product; onClo
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
       aria-label={`Buy ${product.name}`}
-      className="sheet mx-auto mb-0 mt-auto w-full max-w-md overflow-hidden rounded-t-3xl bg-white p-0 text-slate-900 backdrop:bg-black/50"
+      className="sheet mx-auto mb-0 mt-auto w-full max-w-md overflow-hidden rounded-t-3xl bg-white/75 backdrop-blur-xs p-0 text-slate-900 backdrop:bg-black/50"
     >
-      <div className="flex max-h-[85dvh] flex-col">
+
+      <div className="flex min-h-[70dvh] max-h-[85dvh] flex-col">
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -74,10 +75,13 @@ export default function BuySheet({ product, onClose }: { product: Product; onClo
         </div>
 
         <div className="border-t border-slate-200 px-5 pt-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-          <button type="button" onClick={() => setAdded(true)} className="w-full rounded-xl bg-[#56703C] py-4 text-lg font-bold uppercase text-white hover:bg-[#47602F]">
+          <button type="button" onClick={() => setAdded(true)} className="w-full rounded-2xl border-3 border-[#56703C] text-[#56703C] py-4 text-lg font-bold uppercase mb-2">
+            Buy Now
+          </button>
+
+          <button type="button" onClick={() => setAdded(true)} className="w-full rounded-2xl bg-[#56703C] py-4 text-lg font-bold uppercase text-white hover:bg-[#47602F]">
             Add to cart
           </button>
-          <p role="status" className="text-center text-sm text-[#47602F]">{added && "Demo only: the cart isn’t connected yet."}</p>
         </div>
       </div>
     </dialog>
