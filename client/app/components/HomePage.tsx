@@ -62,8 +62,8 @@ export default function HomePage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search crochet pieces"
-            aria-label="Search crochet pieces"
+            placeholder="Search"
+            aria-label="Search"
             className="w-full rounded-full border border-slate-200 bg-white px-5 py-3 sm:w-72"
           />
         </div>

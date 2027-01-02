@@ -11,12 +11,28 @@ const productSchema = new mongoose.Schema({
   },
   description: {
     type: String,
-    required: true,
   },
   price: {
-    type: Number,
+    type: [Number],
     required: true,
   },
+  customization: {
+    type: [String],
+  },
+  size: {
+    type: [String],
+  },
+  dimensions: {
+    height: {
+      type: String,
+    },
+    width: {
+      type: String,
+    },
+    radius: {
+      type: String,
+    },
+  }
 });
 
 const Product = mongoose.model('Product', productSchema);
